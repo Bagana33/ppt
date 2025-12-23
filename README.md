@@ -43,3 +43,4 @@
 
 Бүх файл responsive болгосон, animations нэмсэн, purple/violet өнгөтэй болгосон.
 
+# ppt
