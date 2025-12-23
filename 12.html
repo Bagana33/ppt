@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+
+<html lang="mn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Conclusion and Next Steps</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&amp;family=Open+Sans:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+    body { margin: 0; padding: 0; overflow: hidden; font-family: 'Open Sans', sans-serif; }
+    .slide-container {
+        width: 100vw;
+        height: 100vh;
+        min-width: 320px;
+        min-height: 480px;
+        background-color: #1a0527; /* Deep Dark Purple */
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+    
+    /* Decorative Background Elements */
+    .decor-circle-1 {
+        position: absolute;
+        width: min(700px, 55vw);
+        height: min(700px, 55vw);
+        background-color: #2e1065;
+        border-radius: 50%;
+        top: -20vh;
+        right: -8vw;
+        opacity: 0.15;
+        z-index: 1;
+    }
+    .decor-circle-2 {
+        position: absolute;
+        width: min(500px, 39vw);
+        height: min(500px, 39vw);
+        background-color: #4c1d95;
+        border-radius: 50%;
+        bottom: -15vh;
+        left: -8vw;
+        opacity: 0.1;
+        z-index: 1;
+    }
+
+    .content-wrapper {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: clamp(20px, 3vw, 40px) clamp(30px, 5vw, 60px);
+        flex: 1;
+    }
+
+    h2 { 
+        font-family: 'Montserrat', sans-serif; 
+        letter-spacing: -0.5px;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    }
+    
+    /* Global text visibility improvements */
+    .text-gray-300 {
+        color: #e5e7eb !important;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.4) !important;
+    }
+    
+    .text-gray-400 {
+        color: #d1d5db !important;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.4) !important;
+    }
+    
+    .text-gray-500 {
+        color: #9ca3af !important;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.4) !important;
+    }
+    
+    p, span, div {
+        text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+
+    /* Conclusion Section (Top) */
+    .conclusion-section {
+        display: flex;
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    .conclusion-box {
+        flex: 1;
+        background-color: rgba(30, 10, 50, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-left: 4px solid #a855f7;
+        border-radius: 16px;
+        padding: 25px;
+        display: flex;
+        align-items: flex-start;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        backdrop-filter: blur(10px);
+    }
+
+    .conclusion-icon-wrapper {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        background-color: rgba(168, 85, 247, 0.1);
+        color: #a855f7;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-right: 20px;
+        flex-shrink: 0;
+    }
+
+    .conclusion-text h3 {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 8px;
+        font-size: 1.25rem;
+    }
+
+    /* Next Steps Section (Bottom) */
+    .next-steps-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .line-separator {
+        flex: 1;
+        height: 1px;
+        background-color: rgba(255, 255, 255, 0.1);
+        margin-left: 20px;
+    }
+
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        flex: 1;
+    }
+
+    .action-card {
+        background-color: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s, border-color 0.2s;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+    }
+
+    .action-card:hover {
+        transform: translateY(-5px);
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .card-top-accent {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+    }
+
+    .card-mindverse .card-top-accent { background-color: #38bdf8; }
+    .card-brainwave .card-top-accent { background-color: #f472b6; }
+    .card-process .card-top-accent { background-color: #a855f7; }
+
+    .card-title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .card-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    .card-mindverse .card-icon { background-color: rgba(56, 189, 248, 0.15); color: #38bdf8; }
+    .card-brainwave .card-icon { background-color: rgba(244, 114, 182, 0.15); color: #f472b6; }
+    .card-process .card-icon { background-color: rgba(168, 85, 247, 0.15); color: #a855f7; }
+
+    .priority-badge {
+        font-size: 0.7rem;
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    .badge-high { background-color: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .badge-med { background-color: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); }
+
+    .action-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .action-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 12px;
+        color: #d1d5db;
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+
+    .action-item i {
+        margin-top: 5px;
+        margin-right: 10px;
+        font-size: 0.7rem;
+        opacity: 0.7;
+    }
+
+    .card-mindverse .action-item i { color: #38bdf8; }
+    .card-brainwave .action-item i { color: #f472b6; }
+    .card-process .action-item i { color: #a855f7; }
+    
+    /* Navigation Styles */
+    .nav-container {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background-color: rgba(0, 0, 0, 0.5);
+        padding: 12px 24px;
+        border-radius: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+    }
+    
+    .nav-button {
+        background-color: rgba(168, 85, 247, 0.2);
+        border: 1px solid rgba(168, 85, 247, 0.4);
+        color: #a855f7;
+        padding: 10px 20px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .nav-button:hover {
+        background-color: rgba(168, 85, 247, 0.3);
+        border-color: rgba(168, 85, 247, 0.6);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+    }
+    
+    .page-indicator {
+        color: #d1d5db;
+        font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+        font-weight: 600;
+        padding: 0 10px;
+    }
+    
+    /* Animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    @keyframes slideInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes scaleIn {
+        from {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+    
+    @keyframes glow {
+        0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.3); }
+        50% { box-shadow: 0 0 40px rgba(168, 85, 247, 0.6); }
+    }
+    
+    .slide-container {
+        animation: fadeIn 0.8s ease-out;
+    }
+    
+    .decor-circle-1 {
+        animation: float 20s ease-in-out infinite;
+    }
+    
+    .decor-circle-2 {
+        animation: float 15s ease-in-out infinite reverse;
+    }
+    
+    .content-wrapper {
+        animation: fadeIn 0.6s ease-out;
+    }
+    
+    .conclusion-box {
+        animation: fadeInUp 0.8s ease-out both;
+    }
+    
+    .conclusion-box:nth-child(1) { animation-delay: 0.2s; }
+    .conclusion-box:nth-child(2) { animation-delay: 0.4s; }
+    
+    .action-card {
+        animation: fadeInUp 0.6s ease-out both;
+    }
+    
+    .action-card:nth-child(1) { animation-delay: 0.6s; }
+    .action-card:nth-child(2) { animation-delay: 0.8s; }
+    .action-card:nth-child(3) { animation-delay: 1s; }
+    
+    .action-item {
+        animation: fadeInUp 0.4s ease-out both;
+    }
+    
+    .action-card:nth-child(1) .action-item:nth-child(1) { animation-delay: 1.2s; }
+    .action-card:nth-child(1) .action-item:nth-child(2) { animation-delay: 1.3s; }
+    .action-card:nth-child(1) .action-item:nth-child(3) { animation-delay: 1.4s; }
+    
+    .action-card:nth-child(2) .action-item:nth-child(1) { animation-delay: 1.4s; }
+    .action-card:nth-child(2) .action-item:nth-child(2) { animation-delay: 1.5s; }
+    .action-card:nth-child(2) .action-item:nth-child(3) { animation-delay: 1.6s; }
+    
+    .action-card:nth-child(3) .action-item:nth-child(1) { animation-delay: 1.6s; }
+    .action-card:nth-child(3) .action-item:nth-child(2) { animation-delay: 1.7s; }
+    .action-card:nth-child(3) .action-item:nth-child(3) { animation-delay: 1.8s; }
+    
+    .nav-container {
+        animation: fadeInUp 1s ease-out 2s both;
+    }
+    
+    .nav-button {
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .nav-button::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(168, 85, 247, 0.3);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+    
+    .nav-button:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .nav-button:hover {
+        animation: glow 2s ease-in-out infinite;
+    }
+    
+    /* Responsive Media Queries */
+    @media (max-width: 768px) {
+        .content-wrapper {
+            padding: clamp(15px, 3vw, 30px) clamp(20px, 4vw, 40px);
+        }
+        
+        .decor-circle-1, .decor-circle-2 {
+            opacity: 0.1;
+        }
+        
+        .nav-container {
+            padding: 8px 16px;
+            gap: 12px;
+            bottom: 15px;
+        }
+        
+        .nav-button {
+            padding: 8px 16px;
+            font-size: 0.8rem;
+        }
+        
+        .nav-button span {
+            display: none;
+        }
+        
+        .conclusion-box, .action-card {
+            padding: clamp(15px, 3vw, 25px) !important;
+        }
+        
+        .cards-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .content-wrapper {
+            padding: 15px;
+        }
+        
+        .nav-container {
+            width: 90%;
+            justify-content: space-around;
+        }
+    }
+    
+    @media (min-width: 1920px) {
+        .slide-container {
+            max-width: 1920px;
+            max-height: 1080px;
+            margin: 0 auto;
+        }
+    }
+
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="decor-circle-1"></div>
+<div class="decor-circle-2"></div>
+<div class="content-wrapper">
+<!-- Header -->
+<div class="flex items-end justify-between mb-8 border-b border-gray-700 pb-4">
+<div>
+<h2 class="text-4xl font-bold text-white mb-2">Дүгнэлт ба Цаашдын Төлөвлөгөө</h2>
+<p class="text-lg text-purple-400 font-medium">I Хагас Жилийн Гүйцэтгэл ба II Хагас Жилийн Зорилт</p>
+</div>
+<div class="text-right">
+<span class="inline-block px-4 py-2 bg-gray-800 bg-opacity-50 rounded-lg border border-gray-600 text-gray-300 text-sm font-semibold">
+<i class="fas fa-calendar-alt mr-2"></i>2026 Season Plan
+            </span>
+</div>
+</div>
+<!-- Main Content: Top Section (Conclusions) -->
+<div class="conclusion-section">
+<!-- Conclusion 1 -->
+<div class="conclusion-box">
+<div class="conclusion-icon-wrapper">
+<i class="fas fa-chart-line"></i>
+</div>
+<div class="conclusion-text">
+<h3>Тогтвортой Өсөлт</h3>
+<p class="text-gray-300 text-sm leading-relaxed">
+                    Үнэлгээний тасралтгүй хяналт (Гараа → Явц → ХӨҮ2) хэрэгжүүлснээр сурагчдын гүйцэтгэл тогтвортой өсөж, бүх ангид 95%-аас дээш үр дүн гарлаа.
+                </p>
+</div>
+</div>
+<!-- Conclusion 2 -->
+<div class="conclusion-box" style="border-left-color: #38bdf8;">
+<div class="conclusion-icon-wrapper" style="color: #38bdf8; background-color: rgba(56, 189, 248, 0.1);">
+<i class="fas fa-laptop-code"></i>
+</div>
+<div class="conclusion-text">
+<h3>Практик Ур Чадвар</h3>
+<p class="text-gray-300 text-sm leading-relaxed">
+                    Зөвхөн онол бус, Mindverse болон Brainwave зэрэг бодит төсөл дээр суурилсан сургалт нь сурагчдын мэргэжлийн чадварыг баталгаажууллаа.
+                </p>
+</div>
+</div>
+</div>
+<!-- Separator -->
+<div class="next-steps-header">
+<h3 class="text-xl font-bold text-white uppercase tracking-wider flex items-center">
+<i class="fas fa-arrow-right text-purple-500 mr-3"></i>
+            Дараагийн Алхамууд
+        </h3>
+<div class="line-separator"></div>
+</div>
+<!-- Main Content: Bottom Section (Action Cards) -->
+<div class="cards-grid">
+<!-- Action Card 1: Mindverse -->
+<div class="action-card card-mindverse hover:border-sky-500">
+<div class="card-top-accent"></div>
+<div class="card-title-row">
+<div class="card-icon">
+<i class="fas fa-mobile-alt"></i>
+</div>
+<span class="priority-badge badge-med">UX Focus</span>
+</div>
+<h4 class="text-white font-bold text-lg mb-4">Mindverse Project</h4>
+<ul class="action-list">
+<li class="action-item">
+<i class="fas fa-circle"></i>
+                    Component system болон post template-ийг нэг мөр болгон стандартчилах.
+                </li>
+<li class="action-item">
+<i class="fas fa-circle"></i>
+                    Accessibility (уншигдахуйц байдал) шалгах.
+                </li>
+<li class="action-item">
+<i class="fas fa-circle"></i>
+                    Богино хэмжээний Usability Test хийж UX логикийг баталгаажуулах.
+                </li>
+</ul>
+</div>
+<!-- Action Card 2: Brainwave -->
+<div class="action-card card-brainwave hover:border-pink-500">
+<div class="card-top-accent"></div>
+<div class="card-title-row">
+<div class="card-icon">
+<i class="fas fa-book"></i>
+</div>
+<span class="priority-badge badge-high">Print Ready</span>
+</div>
+<h4 class="text-white font-bold text-lg mb-4">Brainwave Project</h4>
+<ul class="action-list">
+<li class="action-item">
+<i class="fas fa-circle"></i>
+                    Preflight checklist нэвтрүүлж экспортын алдааг (bleed, margin) бууруулах.
+                </li>
+<li class="action-item">
+<i class="fas fa-circle"></i>
+                    Хэвлэлийн стандарт болон өнгөний горимыг (CMYK) тогтмолжуулах.
+                </li>
+<li class="action-item">
+<i class="fas fa-circle"></i>
+                    Final cover болон inside layout-ыг хэвлэлд шилжүүлэх.
+                </li>
+</ul>
+</div>
+<!-- Action Card 3: Methodology -->
+<div class="action-card card-process hover:border-purple-500">
+<div class="card-top-accent"></div>
+<div class="card-title-row">
+<div class="card-icon">
+<i class="fas fa-tasks"></i>
+</div>
+<span class="priority-badge badge-med">Management</span>
+</div>
+<h4 class="text-white font-bold text-lg mb-4">Сургалтын Арга Зүй</h4>
+<ul class="action-list">
+<li class="action-item">
+<i class="fas fa-circle"></i>
+                    Хугацаа баримтлалыг Milestone-оор нарийн хянаж, deadline сахиулах.
+                </li>
+<li class="action-item">
+<i class="fas fa-circle"></i>
+                    Peer Review (бие биенээ үнэлэх) аргыг шалгууртай, оноотой болгох.
+                </li>
+<li class="action-item">
+<i class="fas fa-circle"></i>
+                    Суурь чадвар сул сурагчдад зорилтот давтлага үргэлжлүүлэх.
+                </li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Navigation -->
+<div class="nav-container">
+<a href="11.html" class="nav-button">
+<i class="fas fa-arrow-left"></i>
+<span>Өмнөх</span>
+</a>
+<span class="page-indicator">12 / 12</span>
+</div>
+</div>
+</body>
+</html>

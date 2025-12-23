@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html lang="mn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cover Slide - Graphic Design Report</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&amp;family=Open+Sans:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+    body { margin: 0; padding: 0; overflow: hidden; font-family: 'Open Sans', sans-serif; }
+    .slide-container {
+        width: 100vw;
+        height: 100vh;
+        min-width: 320px;
+        min-height: 480px;
+        background-color: #1a0527; /* Deep Dark Purple */
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+    /* Decorative circles to replace gradients */
+    .decor-circle-1 {
+        position: absolute;
+        width: min(800px, 62.5vw);
+        height: min(800px, 62.5vw);
+        background-color: #2e1065; /* Violet 900 */
+        border-radius: 50%;
+        top: -20vh;
+        left: -15vw;
+        opacity: 0.4;
+        z-index: 1;
+    }
+    .decor-circle-2 {
+        position: absolute;
+        width: min(600px, 47vw);
+        height: min(600px, 47vw);
+        background-color: #4c1d95; /* Violet 800 */
+        border-radius: 50%;
+        bottom: -15vh;
+        right: -8vw;
+        opacity: 0.3;
+        z-index: 1;
+    }
+    .decor-circle-3 {
+        position: absolute;
+        width: min(300px, 23vw);
+        height: min(300px, 23vw);
+        background-color: #be185d; /* Pink 700 */
+        border-radius: 50%;
+        top: 10vh;
+        right: 12vw;
+        opacity: 0.1;
+        filter: blur(40px);
+        z-index: 1;
+    }
+    
+    /* Main Content Card */
+    .content-card {
+        background-color: rgba(30, 10, 50, 0.85);
+        border: 1px solid rgba(216, 180, 254, 0.3);
+        border-radius: 24px;
+        padding: clamp(30px, 5vw, 60px) clamp(40px, 6vw, 80px);
+        text-align: center;
+        position: relative;
+        z-index: 10;
+        width: min(900px, 90vw);
+        max-width: 90vw;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        backdrop-filter: blur(10px);
+    }
+    
+    h1 { font-family: 'Montserrat', sans-serif; letter-spacing: -1px; }
+    
+    .title-line {
+        height: 6px;
+        width: 120px;
+        background-color: #a855f7; /* Purple 500 */
+        margin: 24px auto;
+        border-radius: 3px;
+    }
+    
+    .glow-text {
+        text-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+    }
+    
+    .school-info {
+        font-family: 'Montserrat', sans-serif;
+        letter-spacing: 2px;
+    }
+    
+    /* Navigation Styles */
+    .nav-container {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background-color: rgba(0, 0, 0, 0.5);
+        padding: 12px 24px;
+        border-radius: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+    }
+    
+    .nav-button {
+        background-color: rgba(168, 85, 247, 0.2);
+        border: 1px solid rgba(168, 85, 247, 0.4);
+        color: #a855f7;
+        padding: 10px 20px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .nav-button:hover {
+        background-color: rgba(168, 85, 247, 0.3);
+        border-color: rgba(168, 85, 247, 0.6);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+    }
+    
+    .nav-button:disabled,
+    .nav-button.disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+    
+    .page-indicator {
+        color: #d1d5db;
+        font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+        font-weight: 600;
+        padding: 0 10px;
+    }
+    
+    /* Animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    
+    @keyframes slideInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes scaleIn {
+        from {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+    
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+    
+    @keyframes pulse {
+        0%, 100% {
+            opacity: 0.4;
+        }
+        50% {
+            opacity: 0.6;
+        }
+    }
+    
+    @keyframes glow {
+        0%, 100% {
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+        }
+        50% {
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.6);
+        }
+    }
+    
+    /* Apply Animations */
+    .slide-container {
+        animation: fadeIn 0.8s ease-out;
+    }
+    
+    .decor-circle-1 {
+        animation: float 20s ease-in-out infinite;
+    }
+    
+    .decor-circle-2 {
+        animation: float 15s ease-in-out infinite reverse;
+    }
+    
+    .decor-circle-3 {
+        animation: pulse 8s ease-in-out infinite;
+    }
+    
+    .content-card {
+        animation: fadeInUp 1s ease-out 0.3s both;
+    }
+    
+    .content-card h1 {
+        animation: fadeInUp 1s ease-out 0.5s both;
+    }
+    
+    .content-card p {
+        animation: fadeInUp 1s ease-out 0.7s both;
+    }
+    
+    .nav-container {
+        animation: fadeInUp 1s ease-out 1s both;
+    }
+    
+    .nav-button {
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .nav-button::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(168, 85, 247, 0.3);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+    
+    .nav-button:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .nav-button:hover {
+        animation: glow 2s ease-in-out infinite;
+    }
+    
+    /* Responsive Media Queries */
+    @media (max-width: 768px) {
+        .content-card {
+            padding: clamp(20px, 4vw, 40px) clamp(20px, 4vw, 40px);
+        }
+        
+        .decor-circle-1, .decor-circle-2, .decor-circle-3 {
+            opacity: 0.2;
+        }
+        
+        .nav-container {
+            padding: 8px 16px;
+            gap: 12px;
+            bottom: 15px;
+        }
+        
+        .nav-button {
+            padding: 8px 16px;
+            font-size: 0.8rem;
+        }
+        
+        .nav-button span {
+            display: none;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .content-card {
+            width: 95vw;
+            padding: 20px;
+        }
+        
+        .nav-container {
+            width: 90%;
+            justify-content: space-around;
+        }
+    }
+    
+    @media (min-width: 1920px) {
+        .slide-container {
+            max-width: 1920px;
+            max-height: 1080px;
+            margin: 0 auto;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Elements -->
+<div class="decor-circle-1"></div>
+<div class="decor-circle-2"></div>
+<div class="decor-circle-3"></div>
+<!-- Main Content -->
+<div class="content-card">
+<p class="text-purple-200 font-bold tracking-widest uppercase mb-4 text-sm school-info" style="text-shadow: 0 2px 4px rgba(0,0,0,0.4);">Цонжин Кибер Боардинг • Амжилт Кибер Сургууль</p>
+<h1 class="text-6xl font-black text-white mb-2 leading-tight" style="text-shadow: 0 4px 8px rgba(0,0,0,0.5);">
+                ГРАФИК ДИЗАЙН<br/>
+<span class="text-purple-400 glow-text" style="text-shadow: 0 0 20px rgba(168, 85, 247, 0.5), 0 4px 8px rgba(0,0,0,0.5);">ТАЙЛАН</span>
+</h1>
+<div class="title-line"></div>
+<p class="text-2xl text-white font-light mb-1" style="text-shadow: 0 2px 4px rgba(0,0,0,0.4);">
+                2025 - 2026 Оны Хичээлийн Жил
+            </p>
+<p class="text-lg text-gray-200 font-normal mb-8" style="text-shadow: 0 2px 4px rgba(0,0,0,0.3);">
+                I Хагас Жилийн Үзүүлэлт
+            </p>
+<div class="flex flex-col items-center justify-center space-y-3 mt-8 pt-6 border-t border-white border-opacity-10">
+<div class="flex items-center space-x-3 text-white">
+<div class="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center text-white">
+<i class="fas fa-user"></i>
+</div>
+<p class="text-2xl font-bold" style="text-shadow: 0 2px 4px rgba(0,0,0,0.3);">О.Алтанбагана</p>
+</div>
+<div class="flex items-center space-x-2 text-gray-100">
+<p class="text-base font-medium" style="text-shadow: 0 2px 4px rgba(0,0,0,0.3);">График Дизайн Багш</p>
+</div>
+</div>
+</div>
+<!-- Bottom Info -->
+<div class="absolute bottom-8 w-full text-center z-10">
+<div class="inline-block px-6 py-2 rounded-full bg-black bg-opacity-50 border border-white border-opacity-20">
+<p class="text-gray-100 text-sm font-medium" style="text-shadow: 0 1px 2px rgba(0,0,0,0.5);">
+<i class="far fa-calendar-alt mr-2 text-purple-400"></i>
+                    Тайлант үе: 2025.09.01 - 2025.12.31
+                </p>
+</div>
+</div>
+<!-- Navigation -->
+<div class="nav-container">
+<a href="2.html" class="nav-button">
+<i class="fas fa-arrow-right"></i>
+<span>Дараагийн</span>
+</a>
+<span class="page-indicator">1 / 12</span>
+</div>
+</div>
+</body>
+</html>

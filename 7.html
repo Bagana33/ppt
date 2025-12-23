@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+
+<html lang="mn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Grade Analysis - 12th Grade</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&amp;family=Open+Sans:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { margin: 0; padding: 0; overflow: hidden; font-family: 'Open Sans', sans-serif; }
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            min-width: 320px;
+            min-height: 480px;
+            background-color: #1a0527; /* Deep Dark Purple */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        /* Background Decor - Solid Colors Only (No Gradients) */
+        .decor-circle-1 {
+            position: absolute;
+            width: min(500px, 39vw);
+            height: min(500px, 39vw);
+            background-color: #2e1065;
+            border-radius: 50%;
+            top: -8vh;
+            left: -8vw;
+            opacity: 0.2;
+            z-index: 1;
+        }
+        .decor-circle-2 {
+            position: absolute;
+            width: min(600px, 47vw);
+            height: min(600px, 47vw);
+            background-color: #4c1d95;
+            border-radius: 50%;
+            bottom: -15vh;
+            right: -15vw;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: clamp(20px, 3vw, 40px) clamp(30px, 5vw, 60px);
+        }
+
+        h2 { 
+            font-family: 'Montserrat', sans-serif; 
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+        
+        /* Global text visibility improvements */
+        .text-gray-300 {
+            color: #e5e7eb !important;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.4) !important;
+        }
+        
+        .text-gray-400 {
+            color: #d1d5db !important;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.4) !important;
+        }
+        
+        .text-gray-500 {
+            color: #9ca3af !important;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.4) !important;
+        }
+        
+        p, span, div {
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* Left Column: Analysis Card */
+        .analysis-card {
+            background-color: rgba(30, 10, 50, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Timeline/Progress Steps */
+        .progress-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .step-line {
+            position: absolute;
+            left: 24px;
+            top: 40px;
+            bottom: -35px;
+            width: 2px;
+            background-color: rgba(255, 255, 255, 0.1);
+            z-index: 0;
+        }
+        
+        .last-step .step-line { display: none; }
+
+        .step-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: rgba(46, 16, 101, 1);
+            border: 2px solid #a855f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            z-index: 2;
+            flex-shrink: 0;
+            font-size: 18px;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+        }
+
+        .step-content {
+            margin-left: 20px;
+            flex: 1;
+            padding-top: 2px;
+        }
+
+        /* Right Column: Focus Area */
+        .focus-card {
+            background-color: rgba(168, 85, 247, 0.12);
+            border-left: 4px solid #a855f7;
+            border-radius: 0 16px 16px 0;
+            padding: 30px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+        }
+
+        .focus-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            background-color: rgba(255, 255, 255, 0.03);
+            padding: 15px;
+            border-radius: 12px;
+            transition: transform 0.2s;
+        }
+        
+        .focus-item:hover {
+            transform: translateX(5px);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .focus-icon {
+            color: #a855f7;
+            font-size: 20px;
+            margin-top: 2px;
+            margin-right: 15px;
+        }
+
+        .stat-highlight {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            color: #a855f7;
+            font-size: 1.5rem;
+            text-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+        }
+
+        .insight-box {
+            margin-top: auto;
+            padding: 20px;
+            border-radius: 12px;
+            background-color: rgba(76, 29, 149, 0.4); /* Solid color instead of gradient */
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        /* Navigation Styles */
+        .nav-container {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 12px 24px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-button {
+            background-color: rgba(168, 85, 247, 0.2);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            color: #a855f7;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-button:hover {
+            background-color: rgba(168, 85, 247, 0.3);
+            border-color: rgba(168, 85, 247, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+        }
+        
+        .page-indicator {
+            color: #d1d5db;
+            font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+            font-weight: 600;
+            padding: 0 10px;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(168, 85, 247, 0.6); }
+        }
+        
+        .slide-container {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .decor-circle-1 {
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .decor-circle-2 {
+            animation: float 15s ease-in-out infinite reverse;
+        }
+        
+        .content-wrapper {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .analysis-card {
+            animation: slideInLeft 0.8s ease-out 0.2s both;
+        }
+        
+        .focus-card {
+            animation: slideInRight 0.8s ease-out 0.4s both;
+        }
+        
+        .progress-step {
+            animation: fadeInUp 0.6s ease-out both;
+        }
+        
+        .progress-step:nth-child(1) { animation-delay: 0.6s; }
+        .progress-step:nth-child(2) { animation-delay: 0.8s; }
+        .progress-step:nth-child(3) { animation-delay: 1s; }
+        
+        .focus-item {
+            animation: fadeInUp 0.5s ease-out both;
+        }
+        
+        .focus-item:nth-child(1) { animation-delay: 1.2s; }
+        .focus-item:nth-child(2) { animation-delay: 1.3s; }
+        .focus-item:nth-child(3) { animation-delay: 1.4s; }
+        
+        .step-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .step-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .nav-container {
+            animation: fadeInUp 1s ease-out 1.6s both;
+        }
+        
+        .nav-button {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(168, 85, 247, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .nav-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .nav-button:hover {
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        /* Responsive Media Queries */
+        @media (max-width: 768px) {
+            .content-wrapper {
+                padding: clamp(15px, 3vw, 30px) clamp(20px, 4vw, 40px);
+            }
+            
+            .decor-circle-1, .decor-circle-2 {
+                opacity: 0.15;
+            }
+            
+            .nav-container {
+                padding: 8px 16px;
+                gap: 12px;
+                bottom: 15px;
+            }
+            
+            .nav-button {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+            }
+            
+            .nav-button span {
+                display: none;
+            }
+            
+            .analysis-card, .focus-card {
+                padding: clamp(15px, 3vw, 30px) !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .content-wrapper {
+                padding: 15px;
+            }
+            
+            .nav-container {
+                width: 90%;
+                justify-content: space-around;
+            }
+        }
+        
+        @media (min-width: 1920px) {
+            .slide-container {
+                max-width: 1920px;
+                max-height: 1080px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<div class="decor-circle-1"></div>
+<div class="decor-circle-2"></div>
+<div class="content-wrapper">
+<!-- Header -->
+<div class="flex items-end justify-between mb-8 border-b border-gray-700 pb-4">
+<div>
+<h2 class="text-4xl font-bold text-white mb-2">Дүн Шинжилгээ — 12-р Анги</h2>
+<p class="text-lg text-purple-400 font-medium">Portfolio хөгжүүлэлт ба Мэргэжлийн бэлтгэл</p>
+</div>
+<div class="text-right">
+<span class="inline-block px-4 py-1 bg-purple-900 bg-opacity-40 rounded-full border border-purple-500 text-purple-300 text-sm font-semibold mb-1">
+<i class="fas fa-user-graduate mr-2"></i>21 Сурагч
+                </span>
+<p class="text-gray-400 text-xs">I Хагас Жил</p>
+</div>
+</div>
+<div class="flex space-x-8 h-full pb-4">
+<!-- Left: Analysis Journey -->
+<div class="w-7/12">
+<div class="analysis-card">
+<h3 class="text-xl text-white font-bold mb-6 flex items-center">
+<i class="fas fa-chart-line mr-3 text-purple-500"></i>
+                        Явцын Дүгнэлт
+                    </h3>
+<!-- Step 1 -->
+<div class="progress-step">
+<div class="step-line"></div>
+<div class="step-icon" style="border-color: #6b7280; box-shadow: none;">
+<i class="fas fa-star text-gray-400"></i>
+</div>
+<div class="step-content">
+<div class="flex justify-between items-center mb-1">
+<p class="text-gray-300 font-bold">Гарааны Үнэлгээ</p>
+<span class="text-gray-400 font-mono font-bold text-lg">88.0%</span>
+</div>
+<p class="text-gray-400 text-sm">Суурь мэдлэг анхнаасаа өндөр түвшинд байсан ба сурагчдын чадвар жигд сайн байв.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="progress-step">
+<div class="step-line"></div>
+<div class="step-icon" style="border-color: #a855f7;">
+<i class="fas fa-project-diagram text-purple-400"></i>
+</div>
+<div class="step-content">
+<p class="text-purple-300 font-bold mb-1">Portfolio &amp; Төсөл</p>
+<p class="text-gray-300 text-sm">Portfolio чиглэлийн бодит төслүүд болон хамгаалалт хийж чанарыг баталгаажуулсан.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="progress-step last-step">
+<div class="step-line"></div>
+<div class="step-icon" style="border-color: #a855f7; background-color: rgba(168, 85, 247, 0.2);">
+<i class="fas fa-crown text-purple-400"></i>
+</div>
+<div class="step-content">
+<div class="flex justify-between items-center mb-1">
+<p class="text-white font-bold">ХӨҮ2 (Финал)</p>
+<span class="stat-highlight">96.4%</span>
+</div>
+<p class="text-white text-sm">Өсөлт тогтвортой хадгалагдаж, бүтээлийн чанар мэргэжлийн түвшинд ойртсон.</p>
+</div>
+</div>
+<!-- Key Insight Box -->
+<div class="insight-box">
+<p class="text-gray-200 text-sm italic">
+<i class="fas fa-quote-left text-purple-500 mr-2 text-lg"></i>
+<span class="text-white font-semibold">Бодит төсөл дээр ажиллах</span> нь онолын мэдлэгийг зах зээлийн жишигт нийцсэн чадвар болгов.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Right: Next Steps -->
+<div class="w-5/12">
+<div class="focus-card">
+<h3 class="text-xl text-white font-bold mb-6 flex items-center">
+<i class="fas fa-bullseye mr-3 text-purple-500"></i>
+                        Дараагийн Төвлөрөл
+                    </h3>
+<div class="focus-item">
+<i class="fas fa-file-alt focus-icon"></i>
+<div>
+<p class="text-white font-semibold mb-1">Case Study Бичилт</p>
+<p class="text-gray-400 text-sm">Төслийн судалгаа, явц, шийдлийг мэргэжлийн түвшинд тайлбарлах чадварыг хөгжүүлэх.</p>
+</div>
+</div>
+<div class="focus-item">
+<i class="fas fa-clock focus-icon"></i>
+<div>
+<p class="text-white font-semibold mb-1">Хугацааны Менежмент</p>
+<p class="text-gray-400 text-sm">Томоохон төслийн үе шатуудыг зөв төлөвлөж, deadline баримтлах дадлыг сайжруулах.</p>
+</div>
+</div>
+<div class="focus-item">
+<i class="fas fa-ruler-combined focus-icon"></i>
+<div>
+<p class="text-white font-semibold mb-1">Consistency &amp; Hierarchy</p>
+<p class="text-gray-400 text-sm">Бүтээлийн нэгдмэл байдал (branding consistency) болон харааны шатлалыг төгсгөх.</p>
+</div>
+</div>
+<!-- Bottom Decorative Element -->
+<div class="mt-auto pt-6 border-t border-white border-opacity-5 text-center">
+<p class="text-xs text-gray-500 uppercase tracking-widest">Next Quarter Goal</p>
+<p class="text-purple-400 font-bold mt-1">Professional Portfolio Launch</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Navigation -->
+<div class="nav-container">
+<a href="6.html" class="nav-button">
+<i class="fas fa-arrow-left"></i>
+<span>Өмнөх</span>
+</a>
+<span class="page-indicator">7 / 12</span>
+<a href="8.html" class="nav-button">
+<span>Дараагийн</span>
+<i class="fas fa-arrow-right"></i>
+</a>
+</div>
+</div>
+</body>
+</html>
